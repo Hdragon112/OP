@@ -60,7 +60,7 @@ CONFIG_PACKAGE_luci-app-services-wolplus=y
 ## CONFIG_PACKAGE_luci-app-oaf=y
 CONFIG_PACKAGE_luci-app-bandix=y
 
-## CONFIG_PACKAGE_luci-app-argon-config=y
+CONFIG_PACKAGE_luci-app-argon-config=y
 CONFIG_PACKAGE_luci-app-autoreboot=y
 CONFIG_PACKAGE_luci-app-control-timewol=y
 CONFIG_PACKAGE_luci-app-ddnsto=y
@@ -90,6 +90,6 @@ CONFIG_PACKAGE_luci-theme-aurora=y
 CONFIG_PACKAGE_luci-theme-bootstrap=y
 
 ### iStoreOS Quickstart ###
-CONFIG_PACKAGE_xz-utils=y
-CONFIG_PACKAGE_luci-app-quickstart=y
-CONFIG_PACKAGE_quickstart-netpolicy=y
+#CONFIG_PACKAGE_xz-utils=y
+#CONFIG_PACKAGE_luci-app-quickstart=y
+#CONFIG_PACKAGE_quickstart-netpolicy=y
