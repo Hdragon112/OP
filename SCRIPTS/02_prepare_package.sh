@@ -1,9 +1,6 @@
 #!/bin/bash
 clear
 
-### 基础部分 ###
-# 使用 O2 级别的优化
-#sed -i 's/Os/O2/g' include/target.mk
 # 更新 Feeds
 ./scripts/feeds update -a
 ./scripts/feeds install -a
@@ -32,7 +29,7 @@ popd
 
 # Build date and add date prefix
 sed -i '/#Dropbear/i\sed -i '\''/BUILD_ID/d'\'' /etc/os-release\necho "BUILD_ID='\''R261212" >> /etc/os-release' package/noodles/A-default-settings/files/zzz-default-settings
-sed -i "s|\$(VERSION_DIST_SANITIZED)-|\$(VERSION_DIST_SANITIZED)-noodles-$(TZ=Asia/Shanghai date +%Y%m%d)-|" include/image.mk
+sed -i "s|\$(VERSION_DIST_SANITIZED)-|\$(VERSION_DIST_SANITIZED)-HYH252-$(TZ=Asia/Shanghai date +%Y%m%d)-|" include/image.mk
 
 # Modify default IP
 sed -i 's/192.168.100.1/192.168.100.252/g' package/base-files/files/bin/config_generate
@@ -40,10 +37,6 @@ sed -i 's/192.168.100.1/192.168.100.252/g' package/base-files/files/bin/config_g
 ### 测试修复 openclash 中文显示 ###
 rm -rf package/new/legacy/OpenClash/luci-app-openclash/po/zh_Hans
 
-### 最后的收尾工作 ###
-# Lets Fuck
-mkdir -p package/base-files/files/usr/bin
-cp -rf ../OpenWrt-Add/core/tools/clean-overlay.sh ./package/base-files/files/usr/bin/fuck
 # 生成默认配置及缓存
 rm -rf .config
 
