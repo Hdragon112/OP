@@ -3,7 +3,7 @@
 # export LC_ALL=zh_CN.UTF-8
 
 # 目标文件路径
-TARGET_FILE="package/noodles/A-default-settings/noodles/usr/lib/lua/luci/view/admin_status/index/links.htm"
+TARGET_FILE="feeds/noodles8/apps/autocore-arm/files/generic/10_system.js"
 
 # 日期
 FIXED_DATE=$(date +%Y-%m-%d)
