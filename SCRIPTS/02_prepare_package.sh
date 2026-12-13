@@ -11,6 +11,7 @@ sed -i 's,-SNAPSHOT,,g' package/base-files/image-config.in
 sed -i '/CONFIG_BUILDBOT/d' include/feeds.mk
 sed -i 's/;)\s*\\/; \\/' include/feeds.mk
 
+## 集成30‑sysinfo.sh 登录信息脚本
 mkdir -p package/base-files/files/etc/profile.d
 cat > package/base-files/files/etc/profile.d/30-sysinfo.sh <<'SYSINFO_EOF'
 #!/bin/sh
@@ -483,6 +484,8 @@ fi
 unset _sysinfo_tty_type
 
 SYSINFO_EOF
+
+chmod +x package/base-files/files/etc/profile.d/30-sysinfo.sh
 
 ### Add luci-app-turboacc ###
 curl -sSL https://raw.githubusercontent.com/mufeng05/turboacc/main/add_turboacc.sh -o add_turboacc.sh && bash add_turboacc.sh
