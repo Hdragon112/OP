@@ -489,7 +489,7 @@ chmod +x package/base-files/files/etc/profile.d/30-sysinfo.sh
 
 ### Add luci-app-turboacc ###
 #curl -sSL https://raw.githubusercontent.com/mufeng05/turboacc/main/add_turboacc.sh -o add_turboacc.sh && bash add_turboacc.sh
-curl -sSL https://raw.githubusercontent.com/mufeng05/turboacc/auto-sync/upstream/add_turboacc.sh -o add_turboacc.sh && bash add_turboacc.sh
+#curl -sSL https://raw.githubusercontent.com/mufeng05/turboacc/auto-sync/upstream/add_turboacc.sh -o add_turboacc.sh && bash add_turboacc.sh
 
 ### Del PKG 部分 ###
 rm -rf feeds/packages/net/{xray-core,v2ray-geodata,sing-box,chinadns-ng,dns2socks,hysteria,ipt2socks,microsocks,naiveproxy,shadowsocks-rust,shadowsocksr-libev,simple-obfs,tcping,v2ray-plugin,xray-plugin,geoview,shadow-tls,smartdns}
