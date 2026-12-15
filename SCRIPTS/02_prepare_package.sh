@@ -32,7 +32,7 @@ sed -i '/#Dropbear/i\sed -i '\''/BUILD_ID/d'\'' /etc/os-release\necho "BUILD_ID=
 sed -i "s|\$(VERSION_DIST_SANITIZED)-|\$(VERSION_DIST_SANITIZED)-HYH252-$(TZ=Asia/Shanghai date +%Y%m%d)-|" include/image.mk
 
 # Modify default IP
-sed -i 's/192.168.100.1/192.168.100.252/g' package/base-files/files/bin/config_generate
+sed -i 's/192.168.100.2/192.168.100.252/g' package/base-files/files/bin/config_generate
 
 ### 测试修复 openclash 中文显示 ###
 rm -rf package/new/legacy/OpenClash/luci-app-openclash/po/zh_Hans
