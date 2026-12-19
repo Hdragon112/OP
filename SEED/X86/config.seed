@@ -65,13 +65,14 @@ CONFIG_PACKAGE_luci-app-autoreboot=y
 CONFIG_PACKAGE_luci-app-control-timewol=y
 CONFIG_PACKAGE_luci-app-ddnsto=y
 CONFIG_PACKAGE_luci-app-linkease=y
-CONFIG_PACKAGE_luci-app-poweroff=y
+CONFIG_PACKAGE_luci-app-poweroffdevice=y
 CONFIG_PACKAGE_luci-app-ttyd=y
-CONFIG_PACKAGE_luci-app-udpxy=y
+## CONFIG_PACKAGE_luci-app-udpxy=y
+CONFIG_PACKAGE_luci-app-rtp2httpd=y
 CONFIG_PACKAGE_luci-app-turboacc=y
 CONFIG_PACKAGE_luci-app-adguardhome-lite=y
 
-CONFIG_PACKAGE_luci-app-device-gateway=y
+## CONFIG_PACKAGE_luci-app-device-gateway=y
 
 # CONFIG_DAEU_WITH_DAE is not set
 # CONFIG_DAEU_WITH_HONK is not set
