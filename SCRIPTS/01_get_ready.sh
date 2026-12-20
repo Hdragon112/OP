@@ -22,7 +22,7 @@ lede_luci_repo="https://github.com/coolsnowwolf/luci.git"
 
 # 开始克隆仓库，并行执行
 #clone_repo $openwrt_repo $latest_release openwrt &
-clone_repo $openwrt_repo test openwrt &
+clone_repo $openwrt_repo noodles openwrt &
 clone_repo $openwrt_add_repo OP25 OpenWrt-Add &
 clone_repo $lede_luci_repo openwrt-25.12 lede_luci &
 

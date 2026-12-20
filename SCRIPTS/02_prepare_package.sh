@@ -16,7 +16,8 @@ rm -rf ./feeds/luci/applications/luci-app-firewall
 cp -rf ../lede_luci/applications/luci-app-firewall ./feeds/luci/applications/luci-app-firewall
 
 ### Add luci-app-turboacc ###
-#curl -sSL https://raw.githubusercontent.com/mufeng05/turboacc/main/add_turboacc.sh -o add_turboacc.sh && bash add_turboacc.sh
+curl -sSL https://raw.githubusercontent.com/mufeng05/turboacc/main/add_turboacc.sh -o add_turboacc.sh && bash add_turboacc.sh
+rm -rf ./package/turboacc/luci-app-turboacc
 
 ### Del PKG 部分 ###
 rm -rf feeds/packages/net/{xray-core,v2ray-geodata,sing-box,chinadns-ng,dns2socks,hysteria,ipt2socks,microsocks,naiveproxy,shadowsocks-rust,shadowsocksr-libev,simple-obfs,tcping,v2ray-plugin,xray-plugin,geoview,shadow-tls,smartdns}
@@ -36,7 +37,7 @@ sed -i '/#Dropbear/i\sed -i '\''/BUILD_ID/d'\'' /etc/os-release\necho "BUILD_ID=
 sed -i "s|\$(VERSION_DIST_SANITIZED)-|\$(VERSION_DIST_SANITIZED)-HYH252-$(TZ=Asia/Shanghai date +%Y%m%d)-|" include/image.mk
 
 # Modify default IP
-sed -i 's/192.168.100.2/192.168.100.252/g' package/base-files/files/bin/config_generate
+sed -i 's/192.168.100.2/192.168.100.251/g' package/base-files/files/bin/config_generate
 
 ### 测试修复 openclash 中文显示 ###
 rm -rf package/new/legacy/OpenClash/luci-app-openclash/po/zh_Hans

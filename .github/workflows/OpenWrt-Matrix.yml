@@ -334,7 +334,7 @@ jobs:
           allowUpdates: true
           prerelease: false
           tag: ${{ steps.set_release_vars.outputs.TAG }}
-          commit: "test"
+          commit: "TEST"
           replacesArtifacts: true
           token: ${{ secrets.GITHUB_TOKEN }}
           artifacts: ./artifact/*.zip
