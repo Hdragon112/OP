@@ -106,7 +106,7 @@ jobs:
           seed="${{ matrix.name }}"
 
           # artifact_prefix rule
-          artifact_prefix="${{ matrix.name }}-HYH252"
+          artifact_prefix="${{ matrix.name }}-test"
 
           # sha_match rule
           sha_match="$name_lower"
@@ -311,8 +311,8 @@ jobs:
       - name: Set release tag and name
         id: set_release_vars
         run: |
-          echo "TAG=${{ env.latest_release }}-$(date +%Y-%m-%d)" >> $GITHUB_OUTPUT
-          echo "NAME=noodlesOS-${{ env.latest_release }}-$(date +%Y-%m-%d)" >> $GITHUB_OUTPUT
+          echo "TAG=test-${{ env.latest_release }}" >> $GITHUB_OUTPUT
+          echo "NAME=test-${{ env.latest_release }}-$(date +%Y-%m-%d)" >> $GITHUB_OUTPUT
         shell: bash
 
       - name: Load release notes from SCRIPTS/OS_release
@@ -334,7 +334,7 @@ jobs:
           allowUpdates: true
           prerelease: false
           tag: ${{ steps.set_release_vars.outputs.TAG }}
-          commit: "noodles"
+          commit: "test"
           replacesArtifacts: true
           token: ${{ secrets.GITHUB_TOKEN }}
           artifacts: ./artifact/*.zip
