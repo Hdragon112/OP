@@ -18,6 +18,7 @@ cp -rf ../lede_luci/applications/luci-app-firewall ./feeds/luci/applications/luc
 ### Add luci-app-turboacc ###
 curl -sSL https://raw.githubusercontent.com/mufeng05/turboacc/main/add_turboacc.sh -o add_turboacc.sh && bash add_turboacc.sh
 rm -rf ./package/turboacc/luci-app-turboacc
+rm -rf ./package/network/config/firewall4/patches/100-firewall4-hw-offload-ipv4-only-and-vendor-hnat.patch
 
 ### Del PKG 部分 ###
 rm -rf feeds/packages/net/{xray-core,v2ray-geodata,sing-box,chinadns-ng,dns2socks,hysteria,ipt2socks,microsocks,naiveproxy,shadowsocks-rust,shadowsocksr-libev,simple-obfs,tcping,v2ray-plugin,xray-plugin,geoview,shadow-tls,smartdns}
