@@ -205,6 +205,7 @@ jobs:
         run: |
           cp -r ../SCRIPTS/. ./
           /bin/bash 02_prepare_package.sh
+          sudo chown -R 1001:1001 /home/runner/.npm
           npm install lunar-javascript
           export TZ=Asia/Shanghai
           /bin/bash 021_build_date1.sh
