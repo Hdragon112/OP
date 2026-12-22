@@ -205,14 +205,17 @@ jobs:
         run: |
           cp -r ../SCRIPTS/. ./
           /bin/bash 02_prepare_package.sh
+          /bin/bash 02_target_only.sh
+
+      - name: BuildlunarDate
+        working-directory: ${{ github.workspace }}/openwrt
+        run: |
+          cp -r ../SCRIPTS/. ./
           sudo chown -R 1001:1001 /home/runner/.npm
           npm install lunar-javascript
           export TZ=Asia/Shanghai
           /bin/bash 021_build_date1.sh
-          #/bin/bash 021_build_date.sh
-          /bin/bash 02_target_only.sh
-          # /bin/bash 04_remove_upx.sh
-
+      
       - name: QTMDFW4
         working-directory: ${{ github.workspace }}/openwrt
         run: |
