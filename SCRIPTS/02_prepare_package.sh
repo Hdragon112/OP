@@ -1,9 +1,6 @@
 #!/bin/bash
 clear
 
-### 基础部分 ###
-# 使用 O2 级别的优化
-#sed -i 's/Os/O2/g' include/target.mk
 # 更新 Feeds
 ./scripts/feeds update -a
 ./scripts/feeds install -a
@@ -14,8 +11,14 @@ sed -i 's,-SNAPSHOT,,g' package/base-files/image-config.in
 sed -i '/CONFIG_BUILDBOT/d' include/feeds.mk
 sed -i 's/;)\s*\\/; \\/' include/feeds.mk
 
-### Add luci-app-turboacc ###
-curl -sSL https://raw.githubusercontent.com/mufeng05/turboacc/main/add_turboacc.sh -o add_turboacc.sh && bash add_turboacc.sh
+### lede FW ###
+rm -rf ./feeds/luci/applications/luci-app-firewall
+cp -rf ../lede_luci/applications/luci-app-firewall ./feeds/luci/applications/luci-app-firewall
+
+### rm luci-app-turboacc ###
+#curl -sSL https://raw.githubusercontent.com/mufeng05/turboacc/main/add_turboacc.sh -o add_turboacc.sh && bash add_turboacc.sh
+rm -rf ./package/turboacc/luci-app-turboacc
+#rm -rf ./package/network/config/firewall4/patches/100-firewall4-hw-offload-ipv4-only-and-vendor-hnat.patch
 
 ### Del PKG 部分 ###
 rm -rf feeds/packages/net/{xray-core,v2ray-geodata,sing-box,chinadns-ng,dns2socks,hysteria,ipt2socks,microsocks,naiveproxy,shadowsocks-rust,shadowsocksr-libev,simple-obfs,tcping,v2ray-plugin,xray-plugin,geoview,shadow-tls,smartdns}
@@ -31,16 +34,15 @@ wget -qO- https://github.com/sbwml/r4s_build_script/raw/refs/heads/master/openwr
 popd
 
 # Build date and add date prefix
-sed -i '/#Dropbear/i\sed -i '\''/BUILD_ID/d'\'' /etc/os-release\necho "BUILD_ID='\''R261126" >> /etc/os-release' package/noodles/A-default-settings/files/zzz-default-settings
-sed -i "s|\$(VERSION_DIST_SANITIZED)-|\$(VERSION_DIST_SANITIZED)-$(TZ=Asia/Shanghai date +%Y%m%d)-|" include/image.mk
+sed -i '/#Dropbear/i\sed -i '\''/BUILD_ID/d'\'' /etc/os-release\necho "BUILD_ID='\''R261221" >> /etc/os-release' package/noodles/A-default-settings/files/zzz-default-settings
+sed -i "s|\$(VERSION_DIST_SANITIZED)-|\$(VERSION_DIST_SANITIZED)-HYH252-$(TZ=Asia/Shanghai date +%Y%m%d)-|" include/image.mk
+
+# Modify default IP
+sed -i 's/192.168.100.2/192.168.100.252/g' package/base-files/files/bin/config_generate
 
 ### 测试修复 openclash 中文显示 ###
-rm -rf package/new/legacy/OpenClash/luci-app-openclash/po/zh_Hans
+#rm -rf package/new/legacy/OpenClash/luci-app-openclash/po/zh_Hans
 
-### 最后的收尾工作 ###
-# Lets Fuck
-mkdir -p package/base-files/files/usr/bin
-cp -rf ../OpenWrt-Add/core/tools/clean-overlay.sh ./package/base-files/files/usr/bin/fuck
 # 生成默认配置及缓存
 rm -rf .config
 

@@ -76,6 +76,7 @@ jobs:
       openwrt_source_name: dummy
       TARGET_DEVICE_ARCH: dummy
       latest_release: dummy
+      RELEASE_NOTES_FILE: ./release_notes.tmp.md
 
     runs-on: ubuntu-24.04
     permissions:
@@ -105,7 +106,7 @@ jobs:
           seed="${{ matrix.name }}"
 
           # artifact_prefix rule
-          artifact_prefix="${{ matrix.name }}-noodles"
+          artifact_prefix="${{ matrix.name }}-noodles252"
 
           # sha_match rule
           sha_match="$name_lower"
@@ -204,28 +205,21 @@ jobs:
         run: |
           cp -r ../SCRIPTS/. ./
           /bin/bash 02_prepare_package.sh
-          /bin/bash 021_build_date.sh
           /bin/bash 02_target_only.sh
-          # /bin/bash 04_remove_upx.sh
 
+      - name: BuildlunarDate
+        working-directory: ${{ github.workspace }}/openwrt
+        run: |
+          cp -r ../SCRIPTS/. ./
+          sudo chown -R 1001:1001 /home/runner/.npm
+          npm install lunar-javascript
+          export TZ=Asia/Shanghai
+          /bin/bash 021_build_date1.sh
+      
       - name: QTMDFW4
         working-directory: ${{ github.workspace }}/openwrt
         run: |
           cp -rf ../SEED/${{ env.seed }}/config.seed .config
-
-#      - name: Convert Translation
-#        working-directory: ${{ github.workspace }}/openwrt
-#        run: |
-#          /bin/bash 03_convert_translation.sh
-#      - name: Add ACL
-#        working-directory: ${{ github.workspace }}/openwrt
-#        run: |
-#          /bin/bash 05_create_acl_for_luci.sh -a
-#      - name: Fix Permissions
-#        working-directory: ${{ github.workspace }}/openwrt
-#        run: |
-#          sudo -E chmod -R 755 ./08_fix_permissions.sh
-#          /bin/bash 08_fix_permissions.sh
 
       - name: Make Config
         working-directory: ${{ github.workspace }}/openwrt
@@ -324,9 +318,19 @@ jobs:
       - name: Set release tag and name
         id: set_release_vars
         run: |
-          echo "TAG=${{ env.latest_release }}-$(date +%Y-%m-%d)" >> $GITHUB_OUTPUT
+          echo "TAG=noodles-${{ env.latest_release }}" >> $GITHUB_OUTPUT
           echo "NAME=noodlesOS-${{ env.latest_release }}-$(date +%Y-%m-%d)" >> $GITHUB_OUTPUT
         shell: bash
+
+      - name: Load release notes from SCRIPTS/OS_release
+        if: inputs.build_firmware
+        run: |
+          > "${{ env.RELEASE_NOTES_FILE }}"
+          if [ -f "./SCRIPTS/OS_release" ]; then
+            cat ./SCRIPTS/OS_release >> "${{ env.RELEASE_NOTES_FILE }}"
+          else
+            echo "⚠️ 未找到 SCRIPTS/OS_release，release notes 为空"
+          fi
 
       - name: Create release
         if: inputs.build_firmware
@@ -341,6 +345,7 @@ jobs:
           replacesArtifacts: true
           token: ${{ secrets.GITHUB_TOKEN }}
           artifacts: ./artifact/*.zip
+          bodyFile: ${{ env.RELEASE_NOTES_FILE }}
 
       - name: Print Disk Space After
         run: df -h
