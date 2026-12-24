@@ -319,7 +319,7 @@ jobs:
         id: set_release_vars
         run: |
           echo "TAG=OP-${{ env.latest_release }}" >> $GITHUB_OUTPUT
-          echo "NAME=noodlesOS-${{ env.latest_release }}-$(date +%Y-%m-%d)" >> $GITHUB_OUTPUT
+          echo "NAME=noodlesWrt-${{ env.latest_release }}-$(date +%Y-%m-%d)" >> $GITHUB_OUTPUT
         shell: bash
 
       - name: Load release notes from SCRIPTS/OS_release
