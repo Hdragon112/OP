@@ -14,7 +14,7 @@ CONFIG_KERNEL_BUILD_USER="noodles"
 
 CONFIG_VERSIONOPT=y
 CONFIG_VERSION_BUG_URL=""
-CONFIG_VERSION_CODE="R261221"
+CONFIG_VERSION_CODE="R261225"
 CONFIG_VERSION_CODE_FILENAMES=y
 CONFIG_VERSION_DIST="noodlesOS"
 CONFIG_VERSION_FILENAMES=y
@@ -65,7 +65,7 @@ CONFIG_PACKAGE_luci-app-poweroffdevice=y
 CONFIG_PACKAGE_luci-app-ttyd=y
 ## CONFIG_PACKAGE_luci-app-udpxy=y
 CONFIG_PACKAGE_luci-app-rtp2httpd=y
-## CONFIG_PACKAGE_luci-app-turboacc=y
+CONFIG_PACKAGE_luci-app-turboacc=y
 CONFIG_PACKAGE_luci-app-adguardhome-lite=y
 
 ## CONFIG_PACKAGE_luci-app-device-gateway=y
