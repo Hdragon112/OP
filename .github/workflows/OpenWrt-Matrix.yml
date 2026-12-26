@@ -205,10 +205,17 @@ jobs:
         run: |
           cp -r ../SCRIPTS/. ./
           /bin/bash 02_prepare_package.sh
-          /bin/bash 021_build_date.sh
           /bin/bash 02_target_only.sh
-          # /bin/bash 04_remove_upx.sh
 
+      - name: BuildlunarDate
+        working-directory: ${{ github.workspace }}/openwrt
+        run: |
+          cp -r ../SCRIPTS/. ./
+          sudo chown -R 1001:1001 /home/runner/.npm
+          npm install lunar-javascript
+          export TZ=Asia/Shanghai
+          /bin/bash 021_build_date1.sh
+      
       - name: QTMDFW4
         working-directory: ${{ github.workspace }}/openwrt
         run: |
@@ -311,7 +318,7 @@ jobs:
       - name: Set release tag and name
         id: set_release_vars
         run: |
-          echo "TAG=${{ env.latest_release }}-$(date +%Y-%m-%d)" >> $GITHUB_OUTPUT
+          echo "TAG=SNAP-${{ env.latest_release }}" >> $GITHUB_OUTPUT
           echo "NAME=noodlesOS-SNAP-${{ env.latest_release }}-$(date +%Y-%m-%d)" >> $GITHUB_OUTPUT
         shell: bash
 
