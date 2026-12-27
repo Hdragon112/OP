@@ -2,14 +2,22 @@
 clear
 
 # 更新 Feeds
+echo 'src-git noodles8 https://github.com/HDragon8/OpenWrt-Add;OP25' >>feeds.conf.default
+
 ./scripts/feeds update -a
 ./scripts/feeds install -a
 
 # 移除 SNAPSHOT 标签
-sed -i 's,-SNAPSHOT,,g' include/version.mk
-sed -i 's,-SNAPSHOT,,g' package/base-files/image-config.in
-sed -i '/CONFIG_BUILDBOT/d' include/feeds.mk
-sed -i 's/;)\s*\\/; \\/' include/feeds.mk
+#sed -i 's,-SNAPSHOT,,g' include/version.mk
+#sed -i 's,-SNAPSHOT,,g' package/base-files/image-config.in
+#sed -i '/CONFIG_BUILDBOT/d' include/feeds.mk
+#sed -i 's/;)\s*\\/; \\/' include/feeds.mk
+
+## 更换noodles files ##
+cp -rf ../PATCH/noodles/banner ./package/base-files/files/etc/
+mkdir -p ./package/base-files/files/etc/profile.d
+cp -rf ../PATCH/noodles/30-sysinfo.sh ./package/base-files/files/etc/profile.d/
+cp -rf ../A-default-settings ./package/A-default-settings
 
 ### Add luci-app-turboacc ###
 curl -sSL https://raw.githubusercontent.com/Hdragon112/turboacc/main/add_turboacc.sh -o add_turboacc.sh && bash add_turboacc.sh
@@ -28,11 +36,11 @@ wget -qO- https://github.com/sbwml/r4s_build_script/raw/refs/heads/master/openwr
 popd
 
 # Build date and add date prefix
-sed -i '/#Dropbear/i\sed -i '\''/BUILD_ID/d'\'' /etc/os-release\necho "BUILD_ID='\''R261225" >> /etc/os-release' package/noodles/A-default-settings/files/zzz-default-settings
-sed -i "s|\$(VERSION_DIST_SANITIZED)-|\$(VERSION_DIST_SANITIZED)-SNP-$(TZ=Asia/Shanghai date +%Y%m%d)-|" include/image.mk
+sed -i '/#Dropbear/i\sed -i '\''/BUILD_ID/d'\'' /etc/os-release\necho "BUILD_ID='\''R261227" >> /etc/os-release' package/noodles/A-default-settings/files/zzz-default-settings
+sed -i "s|\$(VERSION_DIST_SANITIZED)-|\$(VERSION_DIST_SANITIZED)-SNAP-$(TZ=Asia/Shanghai date +%Y%m%d)-|" include/image.mk
 
 # Modify default IP
-sed -i 's/192.168.100.2/192.168.100.252/g' package/base-files/files/bin/config_generate
+sed -i 's/192.168.1.1/192.168.100.252/g' package/base-files/files/bin/config_generate
 
 ### 测试修复 openclash 中文显示 ###
 #rm -rf package/new/legacy/OpenClash/luci-app-openclash/po/zh_Hans
