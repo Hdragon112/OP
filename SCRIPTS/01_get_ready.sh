@@ -23,7 +23,7 @@ openwrt_add_repo="https://github.com/HDragon8/OpenWrt-Add"
 #clone_repo $openwrt_repo $latest_release openwrt &
 clone_repo $openwrt_repo main openwrt &
 #clone_repo $openwrt_add_repo OP25 OpenWrt-Add &
-lone_repo $openwrt_noodles main A-default-settings &
+clone_repo $openwrt_noodles main A-default-settings &
 
 # 等待所有后台任务完成
 wait
