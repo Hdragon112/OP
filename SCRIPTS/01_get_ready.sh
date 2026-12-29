@@ -17,6 +17,7 @@ latest_release="$(curl -s https://github.com/openwrt/openwrt/tags | grep -Eo "v[
 #openwrt_repo="https://github.com/openwrt/openwrt.git"
 openwrt_repo="https://github.com/openwrt/openwrt"
 openwrt_noodles="https://github.com/Hdragon112/A-default-settings"
+openwrt_impkgs="https://github.com/immortalwrt/packages"
 openwrt_add_repo="https://github.com/HDragon8/OpenWrt-Add"
 
 # 开始克隆仓库，并行执行
@@ -24,6 +25,7 @@ openwrt_add_repo="https://github.com/HDragon8/OpenWrt-Add"
 clone_repo $openwrt_repo main openwrt &
 #clone_repo $openwrt_add_repo OP25 OpenWrt-Add &
 clone_repo $openwrt_noodles main A-default-settings &
+clone_repo $openwrt_impkgs master impkgs &
 
 # 等待所有后台任务完成
 wait

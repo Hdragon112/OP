@@ -19,6 +19,9 @@ mkdir -p ./package/base-files/files/etc/profile.d
 cp -rf ../PATCH/noodles/30-sysinfo.sh ./package/base-files/files/etc/profile.d/
 cp -rf ../A-default-settings ./package/A-default-settings
 
+rm -rf ./feeds/noodles8/legacy/openwrt_passwall/shadowsocks-rust
+cp -rf ../impkgs/net/shadowsocks-rust ./package/shadowsocks-rust
+
 ### Add luci-app-turboacc ###
 curl -sSL https://raw.githubusercontent.com/Hdragon112/turboacc/main/add_turboacc.sh -o add_turboacc.sh && bash add_turboacc.sh
 
@@ -36,8 +39,8 @@ wget -qO- https://github.com/sbwml/r4s_build_script/raw/refs/heads/master/openwr
 popd
 
 # Build date and add date prefix
-sed -i '/#Dropbear/i\sed -i '\''/BUILD_ID/d'\'' /etc/os-release\necho "BUILD_ID='\''R261227" >> /etc/os-release' package/A-default-settings/files/zzz-default-settings
-sed -i "s|\$(VERSION_DIST_SANITIZED)-|\$(VERSION_DIST_SANITIZED)-SNAP-$(TZ=Asia/Shanghai date +%Y%m%d)-|" include/image.mk
+sed -i '/#Dropbear/i\sed -i '\''/BUILD_ID/d'\'' /etc/os-release\necho "BUILD_ID='\''R261229" >> /etc/os-release' package/A-default-settings/files/zzz-default-settings
+sed -i "s|\$(VERSION_DIST_SANITIZED)-|\$(VERSION_DIST_SANITIZED)-$(TZ=Asia/Shanghai date +%Y%m%d)-|" include/image.mk
 
 # Modify default IP
 sed -i 's/192.168.1.1/192.168.100.252/g' package/base-files/files/bin/config_generate
