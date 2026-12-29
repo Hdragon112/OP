@@ -21,6 +21,8 @@ cp -rf ../A-default-settings ./package/A-default-settings
 
 rm -rf ./feeds/noodles8/legacy/openwrt_passwall/shadowsocks-rust
 cp -rf ../impkgs/net/shadowsocks-rust ./package/shadowsocks-rust
+sed -i 's/27ab5b2afac5dbd037e08767efada6ca38a6a64e72ce05358f7ca7fe9e4ca895/542396b6facd6af130920fe792a57df2c6d8be08e5eadcf5e87806ee4d6c30f9/g' package/shadowsocks-rust/Makefile
+
 
 ### Add luci-app-turboacc ###
 curl -sSL https://raw.githubusercontent.com/Hdragon112/turboacc/main/add_turboacc.sh -o add_turboacc.sh && bash add_turboacc.sh
